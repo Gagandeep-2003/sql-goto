@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SQL Grind | Master SQL Patterns</title>
+  
+  <!-- Fonts: Inter (Body), Outfit (Headings), JetBrains Mono (Code), Sora (Alt Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="app-layout">
+    
+    <!-- Sidebar / Mobile Overlay -->
+    <div class="sidebar-overlay" id="mobile-overlay"></div>
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="logo-icon">Q</div>
+          <div>
+            <div class="logo-text">SQL Grind</div>
+            <div class="logo-sub">Pattern Mastery</div>
+          </div>
+        </div>
+      </div>
+      <div class="nav-section" id="nav-menu">
+        <!-- Injected via app.js -->
+      </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+      
+      <!-- Top Bar with Controls -->
+      <div class="top-bar">
+        <div class="top-bar-left">
+          <button class="mobile-menu-btn" id="mobile-menu">☰</button>
+          <div class="top-bar-title" id="current-section-title">All Guides</div>
+        </div>
+        
+        <div class="top-bar-controls">
+          <div class="font-size-control">
+            <label>A</label>
+            <input type="range" class="font-slider" id="top-fs-slider" min="12" max="20" step="1" value="14">
+            <label style="font-size: 14px">A</label>
+          </div>
+          
+          <div style="position: relative;">
+            <button class="control-btn" id="settings-btn">
+              <span class="control-btn-icon">⚙️</span>
+              <span>Settings</span>
+            </button>
+            
+            <!-- Settings Dropdown -->
+            <div class="settings-dropdown" id="settings-dropdown">
+              <div class="settings-section">
+                <div class="settings-label">Theme</div>
+                <div class="theme-buttons">
+                  <button class="theme-btn" data-val="light">Light</button>
+                  <button class="theme-btn" data-val="dark">Dark</button>
+                  <button class="theme-btn" data-val="sepia">Sepia</button>
+                </div>
+              </div>
+              
+              <div class="settings-section">
+                <div class="settings-label">Typography</div>
+                <div class="font-buttons">
+                  <button class="font-btn" data-val="inter">Inter</button>
+                  <button class="font-btn" data-val="sora">Sora</button>
+                  <button class="font-btn" data-val="outfit">Outfit</button>
+                </div>
+              </div>
+              
+              <div class="settings-section" style="margin-top: 16px;">
+                <div class="settings-label">Font Size (<span id="fs-val">14</span>px)</div>
+                <div class="font-size-row">
+                  <span class="font-size-value">A</span>
+                  <input type="range" class="font-size-slider" id="fs-slider" min="12" max="20" step="1" value="14">
+                  <span class="font-size-value" style="font-size: 16px;">A</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Study Area -->
+      <div class="content-wrapper">
+        <div id="main-content">
+          <!-- Sections injected via app.js -->
+        </div>
+
+        <!-- Practice Section (Rendered per category) -->
+        <div id="practice-container" class="practice-section" style="display: none;">
+          <!-- Injected via practice.js -->
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Chat Floating Action Button -->
+  <button class="chat-fab" id="chat-fab">✨</button>
+
+  <!-- AI Chat Panel -->
+  <div class="chat-overlay" id="chat-overlay"></div>
+  <div class="chat-panel" id="chat-panel">
+    <div class="chat-header">
+      <div class="chat-header-left">
+        <div class="chat-header-icon">✨</div>
+        <div>
+          <div class="chat-header-title">AI SQL Tutor</div>
+          <div class="chat-header-sub">Gemini 1.5 Powered</div>
+        </div>
+      </div>
+      <button class="chat-close-btn" id="chat-close">✖</button>
+    </div>
+    
+    <div style="padding: 10px 20px 0;">
+      <span class="chat-context-badge" id="chat-context">Context: All Patterns</span>
+    </div>
+
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-typing" id="chat-typing">
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+      </div>
+    </div>
+    
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chat-input" placeholder="Ask about this pattern...">
+      <button class="chat-send-btn" id="chat-send-btn">➤</button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="patterns-data.js"></script>
+  <script src="sql-autocomplete.js"></script>
+  <script src="practice.js"></script>
+  <script src="ai-chat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
